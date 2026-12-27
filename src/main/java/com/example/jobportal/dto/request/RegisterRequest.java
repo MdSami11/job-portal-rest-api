@@ -1,6 +1,7 @@
 package com.example.jobportal.dto.request;
 
 
+import com.example.jobportal.entity.Role;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import lombok.*;

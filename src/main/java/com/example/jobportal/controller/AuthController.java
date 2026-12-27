@@ -32,7 +32,6 @@ public class AuthController {
     }
 
 
-
     @PostMapping("/login")
     public ResponseEntity<AuthResponse> login(@RequestBody LoginRequest request){
 
@@ -41,6 +40,5 @@ public class AuthController {
         );
 
     }
-
 
 }

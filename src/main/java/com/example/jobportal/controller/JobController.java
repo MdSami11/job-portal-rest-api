@@ -28,8 +28,6 @@ public class JobController {
 
 
 
-    // CREATE JOB
-
     @PostMapping
     public ResponseEntity<JobResponse> createJob(@Valid @RequestBody CreateJobRequest request){
 
@@ -55,7 +53,6 @@ public class JobController {
 
     }
 
-
     // SEARCH JOBS
 
     @GetMapping("/search")
@@ -76,8 +73,6 @@ public class JobController {
     }
 
 
-    // UPDATE JOB
-
     @PutMapping("/{id}")
     public ResponseEntity<JobResponse> updateJob(@PathVariable Long id,
                                                  @Valid @RequestBody UpdateJobRequest request){
@@ -87,7 +82,6 @@ public class JobController {
     }
 
 
-    // DELETE JOB
 
     @PreAuthorize("hasRole('ADMIN')")
     @DeleteMapping("/{id}")
@@ -99,6 +93,5 @@ public class JobController {
         return ResponseEntity.noContent().build();
 
     }
-
 
 }

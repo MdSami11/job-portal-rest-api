@@ -37,7 +37,6 @@ public class JobService {
 
     public JobResponse createJob(CreateJobRequest request){
 
-
         Company company = companyRepository.findById(request.getCompanyId())
                 .orElseThrow(() ->
                                 new ResourceNotFoundException(
@@ -70,7 +69,6 @@ public class JobService {
     // GET ALL WITH PAGINATION
 
     public Page<JobResponse> getAllJobs(Pageable pageable){
-
 
         return jobRepository.findAll(pageable).map(jobMapper::toResponse);
 
@@ -142,8 +140,12 @@ public class JobService {
     }
 
 
-    private Job findJobById(Long id){
+  /*  findJobById()
+This is a helper method.
+Instead of repeating:
+            jobRepository.findById(...)    in multiple methods, you wrote it once and reused it. */
 
+    private Job findJobById(Long id){
 
         return jobRepository.findById(id).orElseThrow(() ->
                         new ResourceNotFoundException(

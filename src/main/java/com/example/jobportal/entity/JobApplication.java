@@ -24,7 +24,6 @@ public class JobApplication {
     private LocalDate appliedDate;
 
 
-
     @ManyToOne
     @JoinColumn(name="user_id")
     private User user;

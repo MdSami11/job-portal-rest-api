@@ -28,11 +28,9 @@ public class ApplicationController {
     @PostMapping
     public ResponseEntity<ApplicationResponse> applyJob(@RequestBody ApplyJobRequest request){
 
-
         return new ResponseEntity<>(applicationService.applyForJob(request),
 
                 HttpStatus.CREATED
-
         );
 
     }
@@ -43,7 +41,6 @@ public class ApplicationController {
 
     @GetMapping
     public ResponseEntity<List<ApplicationResponse>> getAllApplications(){
-
 
         return ResponseEntity.ok(applicationService.getAllApplications());
 
@@ -56,11 +53,9 @@ public class ApplicationController {
     @GetMapping("/user/{userId}")
     public ResponseEntity<List<ApplicationResponse>> getUserApplications(@PathVariable Long userId){
 
-
         return ResponseEntity.ok(applicationService.getUserApplications(userId)
 
         );
-
     }
 
 
@@ -69,10 +64,7 @@ public class ApplicationController {
     @PutMapping("/{id}/status")
     public ResponseEntity<ApplicationResponse> updateStatus(@PathVariable Long id,
                                                             @RequestParam String status){
-
-
         return ResponseEntity.ok(applicationService.updateStatus(id,status));
 
     }
-
 }

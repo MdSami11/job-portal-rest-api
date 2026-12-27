@@ -28,8 +28,6 @@ public class CompanyController {
 
 
 
-    // CREATE COMPANY
-
     @PostMapping
     public ResponseEntity<CompanyResponse> createCompany(@Valid @RequestBody CreateCompanyRequest request){
 
@@ -39,8 +37,6 @@ public class CompanyController {
 
     }
 
-
-    // GET ALL COMPANIES
 
     @GetMapping
     public ResponseEntity<List<CompanyResponse>> getAllCompanies(){
@@ -52,19 +48,15 @@ public class CompanyController {
     }
 
 
-    // GET COMPANY BY ID
 
     @GetMapping("/{id}")
     public ResponseEntity<CompanyResponse> getCompanyById(@PathVariable Long id){
 
-        return ResponseEntity.ok(
-                companyService.getCompanyById(id)
-        );
+        return ResponseEntity.ok(companyService.getCompanyById(id));
 
     }
 
 
-    // UPDATE COMPANY
 
     @PreAuthorize("hasRole('ADMIN')")
     @PutMapping("/{id}")
@@ -76,8 +68,7 @@ public class CompanyController {
     }
 
 
-    // DELETE COMPANY
-
+    @PreAuthorize("hasRole('ADMIN')")
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteCompany(@PathVariable Long id){
 

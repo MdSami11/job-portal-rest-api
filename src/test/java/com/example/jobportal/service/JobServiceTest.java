@@ -31,21 +31,16 @@ import static org.mockito.Mockito.*;
 @ExtendWith(MockitoExtension.class)
 class JobServiceTest {
 
-
-
     @Mock
     private JobRepository jobRepository;
-
 
 
     @Mock
     private CompanyRepository companyRepository;
 
 
-
     @Mock
     private JobMapper jobMapper;
-
 
 
     @InjectMocks
@@ -71,7 +66,6 @@ class JobServiceTest {
         Company company = new Company();
         company.setId(1L);
         company.setName("Google");
-
 
 
         Job job = new Job();
@@ -174,8 +168,6 @@ class JobServiceTest {
                 .thenReturn(response);
 
 
-
-
         JobResponse result =
                 jobService.getJobById(1L);
 
@@ -235,18 +227,15 @@ class JobServiceTest {
         job.setId(1L);
 
 
-
         when(jobRepository.findById(1L))
                 .thenReturn(
-                        Optional.of(job)
-                );
+                        Optional.of(job));
 
 
         jobService.deleteJob(1L);
 
 
-        verify(jobRepository)
-                .delete(job);
+        verify(jobRepository).delete(job);
 
 
     }

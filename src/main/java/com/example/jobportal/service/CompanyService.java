@@ -32,8 +32,6 @@ public class CompanyService {
 
 
 
-    // CREATE COMPANY (POST)
-
     public CompanyResponse createCompany(CreateCompanyRequest request) {
 
 
@@ -47,12 +45,10 @@ public class CompanyService {
         company.setLocation(request.getLocation());
 
 
-        Company savedCompany =
-                companyRepository.save(company);
+        Company savedCompany = companyRepository.save(company);
 
 
         logger.info("Company created with id {}", savedCompany.getId());
-
 
         return companyMapper.toResponse(savedCompany);
 
@@ -61,7 +57,6 @@ public class CompanyService {
 
 
 
-    // GET ALL COMPANIES
 
     public List<CompanyResponse> getAllCompanies() {
 
@@ -79,9 +74,6 @@ public class CompanyService {
 
 
 
-
-    // GET COMPANY BY ID
-
     public CompanyResponse getCompanyById(Long id) {
 
 
@@ -96,19 +88,13 @@ public class CompanyService {
 
 
 
-
-    // UPDATE COMPANY (PUT)
-
     public CompanyResponse updateCompany(
             Long id,
             UpdateCompanyRequest request
     ) {
 
 
-        Company company =
-                findCompanyById(id);
-
-
+        Company company = findCompanyById(id);
 
         company.setName(request.getName());
 
@@ -117,10 +103,7 @@ public class CompanyService {
         company.setLocation(request.getLocation());
 
 
-
-        Company updatedCompany =
-                companyRepository.save(company);
-
+        Company updatedCompany = companyRepository.save(company);
 
 
         logger.info("Company updated with id {}", id);
@@ -131,8 +114,6 @@ public class CompanyService {
     }
 
 
-
-    // DELETE COMPANY
 
     public void deleteCompany(Long id) {
 
@@ -146,7 +127,7 @@ public class CompanyService {
     }
 
 
-    // COMMON METHOD
+    // COMMON METHOD instead of ComanyRepository.findById(...)
 
     private Company findCompanyById(Long id) {
 
@@ -157,6 +138,4 @@ public class CompanyService {
                         ));
 
     }
-
-
 }

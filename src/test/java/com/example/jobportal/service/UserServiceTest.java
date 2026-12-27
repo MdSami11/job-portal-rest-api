@@ -222,12 +222,9 @@ class UserServiceTest {
 
 
 
-        User user =
-                new User();
-
+        User user = new User();
 
         user.setId(1L);
-
 
 
         when(userRepository.findById(1L))
@@ -236,14 +233,10 @@ class UserServiceTest {
                 );
 
 
-
-
         userService.deleteUser(1L);
 
 
-
-        verify(userRepository)
-                .delete(user);
+        verify(userRepository).delete(user);
 
 
     }

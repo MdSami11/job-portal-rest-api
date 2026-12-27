@@ -6,7 +6,6 @@ import io.jsonwebtoken.security.Keys;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
-
 import javax.crypto.SecretKey;
 import java.util.Date;
 
@@ -16,7 +15,6 @@ import java.util.Date;
 public class JwtService {
 
     private final SecretKey key;
-
 
     private final long expiration;
 
@@ -73,9 +71,7 @@ public class JwtService {
     public boolean validateToken(
             String token){
 
-        try {
-
-            Jwts.parser()
+        try {Jwts.parser()
 
                     .verifyWith(key)
 

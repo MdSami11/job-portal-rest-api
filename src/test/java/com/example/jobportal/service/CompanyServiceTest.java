@@ -74,7 +74,6 @@ class CompanyServiceTest {
         );
 
 
-
         verify(companyRepository).save(any(Company.class));
 
     }
@@ -131,11 +130,9 @@ class CompanyServiceTest {
                         java.util.Optional.empty());
 
 
-
         assertThrows(
 
                 ResourceNotFoundException.class, () -> companyService.getCompanyById(99L));
-
 
 
         verify(companyRepository)

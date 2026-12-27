@@ -50,20 +50,16 @@ class AuthServiceTest {
     private UserRepository userRepository;
 
 
-
     @Mock
     private PasswordEncoder passwordEncoder;
-
 
 
     @Mock
     private AuthenticationManager authenticationManager;
 
 
-
     @Mock
     private JwtService jwtService;
-
 
 
     @InjectMocks
@@ -96,17 +92,9 @@ class AuthServiceTest {
 
         authService.register(request);
 
+        verify(passwordEncoder).encode("password123");
 
-
-        verify(passwordEncoder)
-
-                .encode("password123");
-
-
-
-        verify(userRepository)
-
-                .save(any(User.class));
+        verify(userRepository).save(any(User.class));
 
     }
 
@@ -148,9 +136,7 @@ class AuthServiceTest {
                         any(UsernamePasswordAuthenticationToken.class));
 
 
-        verify(jwtService)
-
-                .generateToken("sam@gmail.com");
+        verify(jwtService).generateToken("sam@gmail.com");
 
     }
 
